@@ -1,0 +1,50 @@
+create database Turnos_db;
+
+use Turnos_db;
+
+CREATE TABLE Clientes (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20) NOT NULL,
+    email VARCHAR(100)
+);
+
+CREATE TABLE Mesas (
+    id_mesa INT AUTO_INCREMENT PRIMARY KEY,
+    numero_mesa INT NOT NULL UNIQUE,
+    capacidad INT NOT NULL
+);
+
+
+CREATE TABLE Turnos (
+    id_turno INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL, -- Ej: "Almuerzo 1", "Cena", etc.
+    hora_inicio TIME NOT NULL,
+    hora_fin TIME NOT NULL,
+    CHECK (hora_inicio <> hora_fin)
+);
+
+INSERT INTO Turnos (nombre, hora_inicio, hora_fin) VALUES
+('Turno 11-14', '11:00:00', '14:00:00'),
+('Turno 14-16', '14:00:00', '16:00:00'),
+('Turno 16-18', '16:00:00', '18:00:00'),
+('Turno 18-20', '18:00:00', '20:00:00'),
+('Turno 20-23', '20:00:00', '23:00:00'),
+('Turno 23-02', '23:00:00', '02:00:00');
+
+CREATE TABLE Reservas (
+    id_reserva INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_mesa INT NOT NULL,
+    fecha DATE NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente),
+    FOREIGN KEY (id_mesa) REFERENCES Mesas(id_mesa)
+);
+
+CREATE TABLE Reserva_Turnos (
+    id_reserva INT,
+    id_turno INT,
+    PRIMARY KEY (id_reserva, id_turno),
+    FOREIGN KEY (id_reserva) REFERENCES Reservas(id_reserva) ON DELETE CASCADE,
+    FOREIGN KEY (id_turno) REFERENCES Turnos(id_turno)
+);
